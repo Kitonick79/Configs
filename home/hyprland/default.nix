@@ -101,7 +101,11 @@ in {
       kb_layout = "us,ru";
       kb_variant = ",";
       kb_options = "grp:alt_space_toggle";
-      sensitivity = -0.5;
+      # Under libinput's adaptive profile this mainly drives the touchpad,
+      # whose speed scales with (1 + sensitivity)^2.38: -0.4 is ~43% faster
+      # than -0.5. Mice keep normal-speed motion at 1:1 whatever the value;
+      # it only shapes their acceleration.
+      sensitivity = -0.4;
       natural_scroll = true;
       # for mouse cursor
       # must click on window to move focus
@@ -112,6 +116,21 @@ in {
       };
     };
   };
+
+  # The keyboard pointing stick carries no pointing-stick tag, so libinput
+  # treats it as a plain mouse, where the adaptive profile pins normal-speed
+  # motion at 1:1. The flat profile moves at 1 + sensitivity instead: 0.4 is
+  # 1.4x. Both PS/2-passthrough and I2C-HID nodes exist and either may be the
+  # stick; neither is the touchpad or an external mouse, so target both.
+  wayland.windowManager.hyprland.settings.device =
+    map (name: {
+      inherit name;
+      accel_profile = "flat";
+      sensitivity = 0.4;
+    }) [
+      "ps/2-generic-mouse"
+      "syna3091:00-06cb:82f5-mouse"
+    ];
 
   # Binds are code rather than data, so they read better as plain Lua than as
   # nested `_args` attrsets. This block is appended to hyprland.lua, so the
