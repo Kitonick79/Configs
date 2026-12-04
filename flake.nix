@@ -15,11 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nh.url = "github:nix-community/nh";
 
     catppuccin.url = "github:catppuccin/nix";
@@ -34,7 +29,6 @@
     self,
     nixpkgs,
     home-manager,
-    hyprland,
     nh,
     anyrun,
     #hyperidle,

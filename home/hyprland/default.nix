@@ -4,6 +4,14 @@ in {
   wayland.windowManager.hyprland.enable = true;
   wayland.windowManager.hyprland.xwayland.enable = true;
 
+  # The NixOS module (programs.hyprland) installs Hyprland and its portal, so
+  # home-manager only writes the config. A second copy in the home profile
+  # shadows the system one on PATH and drifts whenever only one side is
+  # rebuilt. Without a package, home-manager skips its reload-on-switch hook:
+  # reload with SUPER + R after a home switch.
+  wayland.windowManager.hyprland.package = null;
+  wayland.windowManager.hyprland.portalPackage = null;
+
   # Hyprland 0.55+ deprecates hyprlang in favour of Lua. Setting this explicitly
   # also silences home-manager's stateVersion-based default warning, and makes
   # catppuccin's `colors._var` render as a usable `local colors = ...`.
