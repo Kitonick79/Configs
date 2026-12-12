@@ -117,6 +117,7 @@
     google-chrome
     brave
     tor-browser
+    ladybird # independent-engine browser (LibWeb), pre-alpha snapshot
     zotero
     gopeed # GUI multi-protocol download manager (HTTP/BitTorrent/magnet)
 
